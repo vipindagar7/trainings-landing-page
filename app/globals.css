@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Colours from the "Break into skills" poster. Change them here and the whole site follows. */
+:root {
+  --brand: #b01116;
+  --brand-deep: #7f0a0e;
+  --cream: #fdf4e7;
+  --blush: #fbe4da;
+  --blush-strong: #f4c8bf;
+  --cocoa: #2e1509;
+  --caramel: #f2bd72;
+  --caramel-deep: #c4852f;
+  --line: #ecd3c4;
+  --alert: #b3261e;
+
+  /* shadcn/ui tokens */
+  --background: #ffffff;
+  --foreground: var(--cocoa);
+  --card: #ffffff;
+  --card-foreground: var(--cocoa);
+  --popover: #ffffff;
+  --popover-foreground: var(--cocoa);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--blush);
+  --secondary-foreground: var(--cocoa);
+  --muted: var(--blush);
+  --muted-foreground: #6d4c3d;
+  --accent: var(--blush);
+  --accent-foreground: var(--cocoa);
+  --destructive: var(--alert);
+  --border: var(--line);
+  --input: #c39d8a;
+  --ring: var(--brand);
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-campaign: "Grandstander", "Poppins", cursive;
+
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --color-blush-strong: var(--blush-strong);
+  --color-cocoa: var(--cocoa);
+  --color-caramel: var(--caramel);
+  --color-caramel-deep: var(--caramel-deep);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: calc(var(--radius) + 10px);
+
+  /* Warm, layered depth for the raised cards */
+  --shadow-raised:
+    0 1px 0 #fff inset, 0 2px 3px rgb(74 30 10 / 0.08), 0 14px 22px -8px rgb(74 30 10 / 0.16),
+    0 36px 48px -24px rgb(74 30 10 / 0.24);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-cream font-sans text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8;
+  }
+  .band {
+    @apply py-20 lg:py-28;
+  }
+  .heading {
+    font-weight: 700;
+    font-size: clamp(2.05rem, 1.35rem + 2.5vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .pending {
+    @apply inline-flex items-center rounded-full border-2 border-dashed border-current px-5 py-2 text-base font-medium;
+  }
+  /* A raised key: solid edge below, light along the top. It sinks when pressed. */
+  .key {
+    --edge: var(--brand-deep);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 5px 0 var(--edge),
+      0 12px 16px -6px rgb(74 30 10 / 0.4);
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.12s ease-out,
+      background-color 0.2s;
+  }
+  a.key:active,
+  button.key:active,
+  a:active > .key {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.25) inset,
+      0 1px 0 var(--edge),
+      0 3px 6px -3px rgb(74 30 10 / 0.4);
+  }
+}
+
+/* The four skills wait for the bar to break. hero.jsx always reveals them. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-skill]:not([data-shown]) {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
