@@ -10,26 +10,25 @@ Next.js 16, Tailwind CSS 4, shadcn/ui, Magic UI, GSAP, Motion and three.js. Java
 
 Use Node 22 (`nvm use`).
 
-* [ ] 
-  ```bash
-  npm install
-  cp .env.example .env     # then fill it in
-  npm run dev              # http://localhost:3010
-  ```
+```bash
+npm install
+cp .env.example .env     # then fill it in
+npm run dev              # http://localhost:3010
+```
 
 `.env` needs `MONGODB_URI`, `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`
 (`openssl rand -hex 32`). Google Sheets is optional.
 
 ## Where to change things
 
-| What                             | File                                   |
-| -------------------------------- | -------------------------------------- |
-| Logo, links, contact, lab photos | `lib/site.js`                        |
-| Course text and dates            | `lib/courses.js`                     |
-| Other page text                  | `components/site/sections.jsx`       |
-| Colours                          | `app/globals.css`                    |
-| 3D chocolate bar                 | `components/site/chocolate-scene.js` |
-| Status, seats, last date         | `/admin`                             |
+| What | File |
+|---|---|
+| Logo, links, contact, lab photos | `lib/site.js` |
+| Course text and dates | `lib/courses.js` |
+| Other page text | `components/site/sections.jsx` |
+| Colours | `app/globals.css` |
+| 3D chocolate bar | `components/site/chocolate-scene.js` |
+| Status, seats, last date | `/admin` |
 
 Put images in `public/images`.
 

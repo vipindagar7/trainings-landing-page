@@ -7,7 +7,7 @@ import "@fontsource/grandstander/latin-800.css";
 import "./globals.css";
 import { site } from "@/lib/site";
 
-const title = "Online Trainings for Classes IX–XII | EIT Faridabad";
+const title = "Online Trainings for Classes XI–XII | EIT Faridabad";
 const description =
   "Live online trainings in cyber security, AI, 3D design and web development for school students, taught by EIT trainers and supported by student mentors.";
 

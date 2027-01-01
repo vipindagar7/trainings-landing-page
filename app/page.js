@@ -8,6 +8,7 @@ import {
   FeaturedCourse,
   ForSchools,
   HowItWorks,
+  IndustryNames,
   Overview,
   QuickAnswers,
 } from "@/components/site/sections";
@@ -37,7 +38,6 @@ function structuredData(courses) {
           courseMode: "Online",
           startDate: c.dates[0],
           endDate: c.dates.at(-1),
-          courseWorkload: `PT${c.dates.length}H`,
         },
       })),
       {
@@ -67,6 +67,7 @@ export default async function Home() {
       <SiteHeader progress registerHref={registerHref} />
       <main>
         <Hero registerHref={registerHref} />
+        <IndustryNames />
         <Overview />
         <CourseCards courses={courses} />
         <FeaturedCourse course={courses[0]} />

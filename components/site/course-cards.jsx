@@ -96,7 +96,7 @@ function CourseCard({ course, wide }) {
             <dt className="text-muted-foreground">Dates</dt>
             <dd className="font-medium">{course.dateText}</dd>
             <dt className="text-muted-foreground">Time</dt>
-            <dd className="font-medium">{course.timeText}</dd>
+            <dd className="font-medium">Shared after you register</dd>
           </dl>
           <Raised by={36} className="mt-7">
             <CourseButton course={course} />

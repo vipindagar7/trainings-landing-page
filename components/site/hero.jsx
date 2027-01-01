@@ -23,8 +23,8 @@ const SKILLS = [
 
 const STATS = [
   ["4", "Live courses"],
-  ["IX–XII", "Classes"],
-  ["1 hour", "Each class"],
+  ["XI–XII", "Classes"],
+  ["Free", "January 2027 trainings"],
   ["4–5", "Classes in a course"],
 ];
 
@@ -160,7 +160,7 @@ export function Hero({ registerHref }) {
   return (
     <section ref={root} onPointerMove={lean} className="relative overflow-hidden text-center">
       <div className="wrap pt-9 sm:pt-11">
-        <p className="font-medium">Schools &amp; Skills · Classes IX–XII</p>
+        <p className="font-medium">Schools &amp; Skills · Classes XI–XII</p>
 
         <h1 className="mt-4 font-semibold tracking-tight">
           <span className="block text-[clamp(1.6rem,1.1rem+2vw,2.9rem)] leading-tight">

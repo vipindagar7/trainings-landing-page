@@ -19,6 +19,42 @@ import { Button } from "@/components/ui/button";
 import { isSelectable } from "@/lib/courses";
 import { showPlaceholders, site } from "@/lib/site";
 
+export function IndustryNames() {
+  return (
+    <section className="border-b bg-white py-12 lg:py-14">
+      <div className="wrap">
+        <h2 className="text-center text-xl font-semibold sm:text-2xl">
+          Industry-integrated labs at EIT
+        </h2>
+        <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+          {site.industryNames.map(({ name, logo }) => (
+            <li key={name}>
+              <TiltCard
+                max={12}
+                className="grid h-24 place-items-center rounded-lg bg-card shadow-raised ring-1 ring-border sm:h-28"
+              >
+                <Raised by={35}>
+                  {logo ? (
+                    <Image
+                      src={logo}
+                      alt={name}
+                      width={240}
+                      height={96}
+                      className="h-12 w-auto max-w-40 object-contain"
+                    />
+                  ) : (
+                    <span className="text-2xl font-bold tracking-tight sm:text-3xl">{name}</span>
+                  )}
+                </Raised>
+              </TiltCard>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function Overview() {
   return (
     <section className="band">
@@ -171,7 +207,7 @@ export function HowItWorks() {
 
 export function CertificateSection() {
   return (
-    <section className="band bg-blush">
+    <section className="band overflow-x-clip bg-blush">
       <div className="wrap grid items-center gap-14 lg:grid-cols-2 lg:gap-24">
         <div>
           <h2 className="heading">Earn it by doing it.</h2>

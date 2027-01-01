@@ -177,7 +177,7 @@ export function RegisterForm({ courses, initialCourse }) {
           aria-describedby={errors.studentClass ? "studentClass-error" : undefined}
         >
           <legend className="text-2xl font-bold">Which class is the student in?</legend>
-          <div className="mt-4 grid grid-cols-4 gap-2 sm:max-w-md">
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:max-w-xs">
             {CLASSES.map((c) => (
               <label
                 key={c}
@@ -228,7 +228,7 @@ export function RegisterForm({ courses, initialCourse }) {
                   <span className="min-w-0 flex-1">
                     <span className="block text-lg leading-snug font-semibold">{course.title}</span>
                     <span className="mt-0.5 block text-base">
-                      {course.dateText}, {course.timeText}
+                      {course.dateText}
                     </span>
                     <span className="mt-0.5 block text-base">
                       {STATUS_LABEL[course.status]}.{" "}
@@ -422,7 +422,7 @@ export function RegisterForm({ courses, initialCourse }) {
 }
 
 const OUTCOME = {
-  registered: ["Seat saved", "You are registered. Joining details will reach you before the first class."],
+  registered: ["Seat saved", "You are registered. Class timings and joining details will reach you before the first class."],
   interest: ["Interest saved", "We will contact you when registration opens."],
   "already-registered": ["Already registered", "This student already has a seat. Nothing more to do."],
   "already-interested": ["Interest already saved", "We will contact you when registration opens."],
@@ -478,7 +478,7 @@ function Results({ results, student, onAnother }) {
                 <p className="text-base font-semibold text-primary">{title}</p>
                 <h2 className="mt-1 text-2xl leading-tight font-bold">{course.title}</h2>
                 <p className="mt-1 text-base">
-                  {course.dateText}, {course.timeText}
+                  {course.dateText}
                 </p>
                 <p className="mt-3">{detail}</p>
                 {refNo && (
